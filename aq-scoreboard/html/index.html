@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aquilla Scoreboard</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="app" class="hidden">
+        <div class="scoreboard">
+            <div class="scoreboard-bg" aria-hidden="true"></div>
+            <div class="corner tl"></div>
+            <div class="corner tr"></div>
+            <div class="corner bl"></div>
+            <div class="corner br"></div>
+
+            <div class="scoreboard-inner">
+                <header class="header">
+                    <div class="brand">
+                        <div class="logo" aria-hidden="true">
+                            <img src="images/logo.webp" alt="Aquilla" />
+                        </div>
+                        <div class="brand-text">
+                            <h1 id="serverName">AQUILLA</h1>
+                            <p id="tagline">ROLEPLAY • SERIOUS RP • IMMERSIVE EXPERIENCE</p>
+                        </div>
+                    </div>
+                    <div class="online-badge">
+                        <div class="online-label">
+                            <svg class="icon-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            PLAYERS ONLINE
+                        </div>
+                        <div class="online-count"><span id="onlineCount">0</span> / <span id="maxPlayers">48</span></div>
+                    </div>
+                </header>
+
+                <div class="body">
+                    <aside class="sidebar">
+                        <section class="panel">
+                            <div class="panel-title">SERVICE STATUS</div>
+                            <div id="services" class="stack"></div>
+                        </section>
+                        <section class="panel">
+                            <div class="panel-title">BUSINESS STATUS</div>
+                            <div id="businesses" class="stack"></div>
+                        </section>
+                    </aside>
+
+                    <main class="players-panel">
+                        <div class="table-head">
+                            <span>PLAYERS</span>
+                            <span class="head-hint">ID · NAME · PING</span>
+                        </div>
+                        <div id="playerList" class="player-list"></div>
+                        <footer class="footer">
+                            LAST UPDATED: <span id="updatedAt">--:--:--</span>
+                        </footer>
+                    </main>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

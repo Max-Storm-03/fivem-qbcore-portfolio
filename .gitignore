@@ -1,0 +1,12 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Secrets / local env (never commit)
+.env
+*.pem
+secrets.*
+**/credentials*

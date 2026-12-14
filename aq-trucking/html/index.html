@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trucking Computer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container" class="hidden">
+        <div class="computer-screen">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-brand">
+                    <div class="logo">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M13 16V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1z"/>
+                            <path d="M16 17h5l-1.5-7.5A2 2 0 0 0 17.5 8H16"/>
+                        </svg>
+                        <span>AQUILLA LOGISTICS</span>
+                    </div>
+                </div>
+                <div class="header-center">
+                    <div class="balance-info">
+                        <div class="balance-item balance-item-centered">
+                            <span class="label">Company Account</span>
+                            <span class="value" id="companyBalance">$0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="close-btn" id="closeBtn">✕</button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-tab="store">Truck Store</button>
+                <button class="tab-btn" data-tab="fleet">Fleet</button>
+                <button class="tab-btn" data-tab="jobs">Deliveries</button>
+                <button class="tab-btn" data-tab="account">Company Account</button>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Truck Store Tab -->
+                <div id="store-tab" class="tab-content active">
+                    <h2>Purchase Trucks</h2>
+                    <div class="truck-grid" id="truckStore"></div>
+                </div>
+
+                <!-- Fleet: spawn, sell, repairs -->
+                <div id="fleet-tab" class="tab-content">
+                    <h2>Fleet</h2>
+                    <p class="tab-hint">Take out or sell trucks; repairs bill your bank.</p>
+                    <div id="fleetServiceGrid" class="fleet-service-grid"></div>
+                </div>
+
+                <!-- Jobs Tab -->
+                <div id="jobs-tab" class="tab-content">
+                    <h2>Available Deliveries</h2>
+                    <div class="filters">
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="Building Materials">Building Materials</option>
+                            <option value="Food Supply">Food Supply</option>
+                            <option value="Fragile Goods">Fragile Goods</option>
+                            <option value="General Cargo">General Cargo</option>
+                            <option value="Fuel Transport">Fuel Transport</option>
+                            <option value="Vehicle Transport">Vehicle Transport</option>
+                        </select>
+                        <select id="sortBy">
+                            <option value="payment">Highest Pay</option>
+                            <option value="distance">Shortest Distance</option>
+                        </select>
+                    </div>
+                    <div class="jobs-list" id="jobsList"></div>
+                </div>
+
+                <!-- Company Account Tab -->
+                <div id="account-tab" class="tab-content">
+                    <h2>Company Account</h2>
+                    <p class="tab-hint">Move money between your <strong>personal bank</strong> and your <strong>Aquilla Logistics company account</strong>. Delivery pay is deposited to the company account.</p>
+                    <div class="account-panel">
+                        <div class="account-balances">
+                            <div class="account-balance-card">
+                                <span class="account-balance-label">Company Account</span>
+                                <span class="account-balance-value" id="accountTabCompanyBalance">$0</span>
+                            </div>
+                            <div class="account-balance-card">
+                                <span class="account-balance-label">Personal Bank</span>
+                                <span class="account-balance-value account-balance-bank" id="accountTabBankBalance">$0</span>
+                            </div>
+                        </div>
+                        <div class="account-transfer-card">
+                            <label class="account-field-label" for="accountTransferAmount">Amount</label>
+                            <input id="accountTransferAmount" class="account-amount-input" type="number" min="1" step="1" placeholder="Enter amount">
+                            <div class="account-quick-amounts">
+                                <button type="button" class="account-quick-btn" data-quick="1000">$1,000</button>
+                                <button type="button" class="account-quick-btn" data-quick="5000">$5,000</button>
+                                <button type="button" class="account-quick-btn" data-quick="10000">$10,000</button>
+                                <button type="button" class="account-quick-btn" data-quick="all-company">All Company</button>
+                                <button type="button" class="account-quick-btn" data-quick="all-bank">All Bank</button>
+                            </div>
+                            <div class="account-transfer-actions">
+                                <button type="button" id="depositCompanyBtn" class="account-action-btn account-deposit-btn">Deposit to Company</button>
+                                <button type="button" id="withdrawCompanyBtn" class="account-action-btn account-withdraw-btn">Withdraw to Bank</button>
+                            </div>
+                            <p id="accountTransferMessage" class="account-transfer-message"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="renameModal" class="rename-modal hidden">
+        <div class="rename-modal-card">
+            <h3>Rename Truck</h3>
+            <p id="renameModalSubtitle">Enter a custom truck name.</p>
+            <input id="renameTruckInput" type="text" maxlength="28" placeholder="Truck name">
+            <div class="rename-modal-actions">
+                <button type="button" id="renameCancelBtn" class="rename-cancel-btn">Cancel</button>
+                <button type="button" id="renameResetBtn" class="rename-reset-btn">Reset</button>
+                <button type="button" id="renameSaveBtn" class="rename-save-btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sellConfirmModal" class="rename-modal hidden">
+        <div class="rename-modal-card">
+            <h3>Sell truck</h3>
+            <p id="sellConfirmMessage"></p>
+            <div class="rename-modal-actions">
+                <button type="button" id="sellConfirmCancelBtn" class="rename-cancel-btn">Cancel</button>
+                <button type="button" id="sellConfirmYesBtn" class="rename-save-btn">Yes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

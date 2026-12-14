@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max Racing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="hud" class="panel hidden">
+        <div class="title" id="hud-track">Track</div>
+        <div class="row"><span>Lap</span><span id="hud-lap">1/1</span></div>
+        <div class="row"><span>Checkpoint</span><span id="hud-checkpoint">1/1</span></div>
+        <div class="row"><span>Time</span><span id="hud-time">00:00.000</span></div>
+    </div>
+
+    <div id="lobby" class="panel hidden">
+        <div class="title">Race Lobby</div>
+        <div class="row"><span>Race</span><span id="lobby-race-id">-</span></div>
+        <div class="row"><span>Track</span><span id="lobby-track">-</span></div>
+        <div class="row"><span>Players</span><span id="lobby-players">0</span></div>
+        <div class="row"><span>State</span><span id="lobby-state">Lobby</span></div>
+    </div>
+
+    <div id="results" class="panel hidden">
+        <div class="title">Results</div>
+        <div id="results-list"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
